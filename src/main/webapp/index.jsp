@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DEVOPS Fire</title>
+<title>Moon & Sun - Leela ❤️ Chandrateja</title>
 
 <style>
 * {
@@ -16,99 +16,148 @@
 body {
     height: 100vh;
     display: flex;
-    justify-content: center;
-    align-items: center;
     overflow: hidden;
-    background: radial-gradient(
-        circle at center,
-        #581000,
-        #1a0500 55%,
-        #000 100%
-    );
+    font-family: 'Segoe UI', sans-serif;
 }
 
-/* Animated fire background */
-.fire {
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(ellipse at 50% 100%,
-        #ff4500 0%, transparent 45%),
-        radial-gradient(ellipse at 20% 100%,
-        #ff8c00 0%, transparent 35%),
-        radial-gradient(ellipse at 80% 100%,
-        #ff2200 0%, transparent 40%);
-    animation: fireGlow 2s infinite alternate;
+.container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
 }
 
-@keyframes fireGlow {
-    from {
-        filter: brightness(0.8);
-        transform: scale(1);
-    }
-    to {
-        filter: brightness(1.6);
-        transform: scale(1.08);
-    }
-}
-
-/* DEVOPS heading */
-h1 {
+/* MOON SIDE */
+.moon-side {
+    width: 50%;
+    background: linear-gradient(160deg, #020024, #090979, #000000);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     position: relative;
-    z-index: 2;
-    font-family: Arial, sans-serif;
-    font-size: clamp(55px, 12vw, 130px);
-    font-weight: 900;
-    letter-spacing: 12px;
-    text-transform: uppercase;
-
-    background: linear-gradient(
-        180deg,
-        #fff7b0,
-        #ffae00,
-        #ff4500,
-        #b30000
-    );
-
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-
-    filter: drop-shadow(0 0 15px #ff4500)
-            drop-shadow(0 0 35px #ff2200);
-
-    animation: flicker 1.5s infinite alternate;
+    overflow: hidden;
 }
 
-@keyframes flicker {
-    0% {
-        filter: drop-shadow(0 0 10px #ff4500);
-    }
-    100% {
-        filter: drop-shadow(0 0 30px #ffae00)
-                drop-shadow(0 0 60px #ff2200);
-    }
+.moon {
+    width: 150px;
+    height: 150px;
+    background: #fff9d6;
+    border-radius: 50%;
+    box-shadow: 0 0 35px #fff, 0 0 90px #a8c8ff;
+    margin-bottom: 35px;
+    animation: moonGlow 3s infinite alternate;
 }
 
-.subtitle {
+.moon-side h1 {
+    color: #fff;
+    font-size: 55px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #9dcaff;
+}
+
+/* SUN SIDE */
+.sun-side {
+    width: 50%;
+    background: linear-gradient(160deg, #ff512f, #f09819, #7c1900);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.sun {
+    width: 150px;
+    height: 150px;
+    background: #ffec70;
+    border-radius: 50%;
+    box-shadow: 0 0 40px #fff700,
+                0 0 90px #ff9800,
+                0 0 150px #ff4500;
+    margin-bottom: 35px;
+    animation: sunGlow 3s infinite alternate;
+}
+
+.sun-side h1 {
+    color: white;
+    font-size: 45px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px #ffe082;
+}
+
+/* STARS */
+.star {
     position: absolute;
-    top: 62%;
-    z-index: 2;
-    color: #ffcc99;
-    font-family: Arial, sans-serif;
-    letter-spacing: 6px;
-    font-size: 14px;
+    color: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+@keyframes moonGlow {
+    from { box-shadow: 0 0 30px #fff; }
+    to { box-shadow: 0 0 100px #a8caff; }
+}
+
+@keyframes sunGlow {
+    from { box-shadow: 0 0 40px #ffeb3b; }
+    to { box-shadow: 0 0 150px #ff4500; }
+}
+
+.heart {
+    position: absolute;
+    bottom: 35px;
+    font-size: 30px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@media(max-width: 600px) {
+    .moon, .sun {
+        width: 90px;
+        height: 90px;
+    }
+    .moon-side h1 { font-size: 30px; }
+    .sun-side h1 { font-size: 25px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="fire"></div>
+<div class="container">
 
-<h1>MC DEVOPS</h1>
+    <!-- MOON -->
+    <div class="moon-side">
+        <span class="star" style="top:10%;left:20%">✦</span>
+        <span class="star" style="top:25%;right:15%">✧</span>
+        <span class="star" style="bottom:20%;left:15%">✦</span>
+        <span class="star" style="top:60%;right:20%">✧</span>
 
-<div class="subtitle">
-    AUTOMATE • DEPLOY • INNOVATE
+        <div class="moon"></div>
+        <h1>LEELA</h1>
+        <div class="heart">🌙</div>
+    </div>
+
+    <!-- SUN -->
+    <div class="sun-side">
+        <span class="star" style="top:15%;left:15%">✦</span>
+        <span class="star" style="top:25%;right:20%">✧</span>
+        <span class="star" style="bottom:20%;right:15%">✦</span>
+
+        <div class="sun"></div>
+        <h1>CHANDRATEJA</h1>
+        <div class="heart">☀️</div>
+    </div>
+
 </div>
 
 </body>
