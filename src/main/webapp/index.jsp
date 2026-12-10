@@ -10,7 +10,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: black;
+            background: purple;
             color: white;
             font-family: Arial, sans-serif;
             text-align: center;
