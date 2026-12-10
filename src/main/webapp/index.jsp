@@ -3,6 +3,7 @@
 <html>
 <head>
     <title>Tomcat Deployment Success</title>
+
     <style>
         body {
             margin: 0;
@@ -10,7 +11,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: purple;
+            background: #4B0082;
             color: white;
             font-family: Arial, sans-serif;
             text-align: center;
@@ -21,47 +22,51 @@
         }
 
         h1 {
-            font-size: 55px;
-            color: #ff6600;
-            text-shadow: 0 0 20px #ff4500;
+            font-size: 50px;
+            color: #ffffff;
         }
 
         h2 {
-            color: #00ff99;
+            color: #E6B3FF;
             font-size: 30px;
         }
 
         p {
             font-size: 20px;
-            color: #cccccc;
+            color: #f0e6ff;
         }
 
         .success {
-            color: #00ff00;
+            color: #90EE90;
             font-size: 24px;
             margin-top: 30px;
         }
 
         .footer {
-            color: #888;
+            color: #d8b4fe;
             margin-top: 50px;
         }
     </style>
 </head>
+
 <body>
 
     <div class="container">
 
-        <h1>🐱 Apache Tomcat Server</h1>
+        <h1>Apache Tomcat Server</h1>
 
-        <p >application is successfully deployed on Tomcat.</p>
+        <h2>WAR Deployment Successful!</h2>
+
+        <p>Your application is successfully deployed on Tomcat.</p>
 
         <p class="success">
-            ✔ Jenkins Pipeline Executed Successfully
+            Jenkins Pipeline Executed Successfully
         </p>
 
+        <p>Build | Test | Package | Deploy</p>
+
         <div class="footer">
-            <p>Powered by Jenkins & Apache Tomcat</p>
+            <p>Powered by Jenkins and Apache Tomcat</p>
             <p>Automated CI/CD Deployment</p>
         </div>
 
