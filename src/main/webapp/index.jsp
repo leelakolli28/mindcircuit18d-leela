@@ -55,9 +55,7 @@
 
         <h1>Apache Tomcat Server</h1>
 
-        <h2>WAR Deployment Successful!</h2>
-
-        <p>Your application is successfully deployed on Tomcat.</p>
+        <p> application is successfully deployed on Tomcat.</p>
 
         <p class="success">
             Jenkins Pipeline Executed Successfully
