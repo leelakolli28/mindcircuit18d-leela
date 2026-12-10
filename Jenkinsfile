@@ -4,31 +4,30 @@ pipeline {
     stages {
         stage('git checkout') {
             steps {
-                echo 'Cloning the git project repo'
-			    git branch: 'main', 
-				url: 'https://github.com/devopstraininghub/mindcircuit18d.git'
-				
-            }
-        }
-				
-        stage('Build Artifact') {
-            steps {
-                echo 'Building the artifact using maven'
-                sh 'mvn clean install'
+                echo 'cloning the git project repo'
+		git branch: 'main', url: 'https://github.com/leelakolli28/mindcircuit18d-leela.git'
             }
         }
 
-        stage('deploy') {
+	stage('build Artifact') {
             steps {
-                echo 'Deploying to tomcat'
-                deploy adapters: [tomcat9(alternativeDeploymentContext: '', 
-				credentialsId: 'tomcat', 
-				path: '', 
-				url: 'http://52.23.237.126:8090/')], 
-				contextPath: 'b18app', 
-				onFailure: false, 
-				war: '**/*.war'
+                echo 'Building the artifact using maven'
+		sh 'mvn clean install'
             }
-        }		
+        }
+
+
+	stage('deploy') {
+            steps {
+                echo 'deploying to tomcat'
+		deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', 
+path: '', url: 'http://16.178.238.33:8090/')], contextPath: 'b18app', onFailure: false, war: '**/*.war'
+            }
+        }
+
     }
 }
+
+
+
+
