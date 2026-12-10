@@ -64,7 +64,6 @@
         <p>Build | Test | Package | Deploy</p>
 
         <div class="footer">
-            <p>Powered by Jenkins and Apache Tomcat</p>
             <p>Automated CI/CD Deployment</p>
         </div>
 
