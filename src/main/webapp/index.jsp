@@ -53,19 +53,9 @@
 
     <div class="container">
 
-        <h1>Apache Tomcat Server</h1>
+        <h1>Apache Leela Server</h1>
 
-        <p> application is successfully deployed on Tomcat.</p>
-
-        <p class="success">
-            Jenkins Pipeline Executed Successfully
-        </p>
-
-        <p>Build | Test | Package | Deploy</p>
-
-        <div class="footer">
-            <p>Automated CI/CD Deployment</p>
-        </div>
+        
 
     </div>
 
