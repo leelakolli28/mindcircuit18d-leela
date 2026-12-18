@@ -39,7 +39,7 @@ pipeline {
                 deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://13.55.195.136:8090/')], contextPath: 'uatapp', war: '**/*.war'
             }
         }
-    }
+     }
+   }
   }
-}
 }
