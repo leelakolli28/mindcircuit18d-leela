@@ -1,0 +1,45 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('GIT CHECKOUT') {
+            steps {
+                echo 'cloning git repo'
+		            git branch: 'main', url: 'https://github.com/leelakolli28/mindcircuit18d-leela.git'
+            }
+        }
+
+	  stage('Build Arifact') {
+            steps {
+                echo 'building java project using maven'
+                sh 'mvn clean install'
+		            }
+        }
+
+    stage('deply to multiple environments'){
+	      parallel{
+            stage('Deploy to lab') {
+            steps {
+                echo 'deploying to tomcat'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://13.55.195.136:8090/')], contextPath: 'labapp', war: '**/*.war'
+            }
+        }
+
+    stage('Deploy to SBOX') {
+            steps {
+                echo 'deploying to tomcat'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://13.55.195.136:8090/')], contextPath: 'SBOXapp', war: '**/*.war'
+		
+            }
+        }
+
+    stage('Deploy to uat') {
+            steps {
+                echo 'deploying to tomcat'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'tomcat', path: '', url: 'http://13.55.195.136:8090/')], contextPath: 'uatapp', war: '**/*.war'
+            }
+        }
+    }
+  }
+}
+}
