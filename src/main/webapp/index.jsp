@@ -53,7 +53,7 @@
 
     <div class="container">
 
-<h1>Lovely Leela kolli</h1>
+<h1>Lovely Leela</h1>
         
 
     </div>
