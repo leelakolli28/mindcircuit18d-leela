@@ -2,240 +2,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Smart Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #141e30, #243b55);
-            color: white;
-            min-height: 100vh;
-            padding: 30px;
-            transition: 0.4s;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 40px;
-        }
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
 
-        h1 {
-            color: #00e5ff;
-        }
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #38d9c5;
+}
 
-        button {
-            padding: 10px 18px;
-            border: none;
-            border-radius: 20px;
-            cursor: pointer;
-            background: #00e5ff;
-            color: #111;
-            font-weight: bold;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
 
-        .clock {
-            text-align: center;
-            margin: 50px 0;
-        }
+nav a:hover {
+    color: #38d9c5;
+}
 
-        #time {
-            font-size: 65px;
-            font-weight: bold;
-            color: #00e5ff;
-        }
+.hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background:
+    radial-gradient(circle at top right, #164e63, transparent 40%),
+    radial-gradient(circle at bottom left, #312e81, transparent 40%);
+}
 
-        #date {
-            margin-top: 10px;
-            color: #ddd;
-        }
+.hero h1 {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
 
-        .container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 25px;
-        }
+.hero h1 span {
+    color: #38d9c5;
+}
 
-        .card {
-            background: rgba(255,255,255,0.1);
-            padding: 30px;
-            border-radius: 20px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.15);
-            transition: 0.3s;
-        }
+.hero p {
+    color: #cbd5e1;
+    font-size: 18px;
+    max-width: 550px;
+    line-height: 1.8;
+}
 
-        .card:hover {
-            transform: translateY(-10px);
-            background: rgba(0,229,255,0.15);
-        }
+.btn {
+    margin-top: 30px;
+    padding: 14px 30px;
+    border-radius: 30px;
+    background: #38d9c5;
+    color: #101827;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
 
-        .card h2 {
-            margin-bottom: 15px;
-            color: #00e5ff;
-        }
+.btn:hover {
+    background: white;
+    transform: scale(1.08);
+}
 
-        .card p {
-            line-height: 1.6;
-        }
+.about {
+    padding: 60px 20px;
+    text-align: center;
+}
 
-        input {
-            padding: 10px;
-            border-radius: 10px;
-            border: none;
-            width: 100%;
-            margin: 15px 0;
-        }
+.about h2 {
+    color: #38d9c5;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
 
-        ul {
-            list-style: none;
-            text-align: left;
-        }
+.about p {
+    color: #cbd5e1;
+    line-height: 1.8;
+}
 
-        li {
-            padding: 8px;
-            border-bottom: 1px solid #ffffff33;
-            cursor: pointer;
-        }
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #94a3b8;
+    border-top: 1px solid #293548;
+}
 
-        .done {
-            text-decoration: line-through;
-            opacity: 0.5;
-        }
+@media(max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
 
-        footer {
-            text-align: center;
-            margin-top: 50px;
-            color: #aaa;
-        }
+    nav a {
+        margin: 0 7px;
+    }
 
-        body.light {
-            background: linear-gradient(135deg, #dbeafe, #fce7f3);
-            color: #222;
-        }
-
-        body.light .card {
-            background: rgba(255,255,255,0.7);
-        }
-
-        body.light #date {
-            color: #333;
-        }
-
-        @media(max-width: 600px) {
-            #time {
-                font-size: 42px;
-            }
-        }
-    </style>
+    .hero h1 {
+        font-size: 42px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    <h1>My Dashboard ✨</h1>
-    <button onclick="toggleTheme()">Change Theme 🌙</button>
-</header>
+<nav>
+    <div class="logo">NEXUS</div>
 
-<section class="clock">
-    <h2>Welcome Back, Friend!</h2>
-    <div id="time">00:00:00</div>
-    <p id="date"></p>
-</section>
-
-<section class="container">
-
-    <div class="card">
-        <h2>🚀 My Goals</h2>
-        <p>Learn Java</p>
-        <p>Practice Spring Boot</p>
-        <p>Master DevOps</p>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
     </div>
+</nav>
 
-    <div class="card">
-        <h2>📝 My Tasks</h2>
-        <input type="text" id="taskInput"
-               placeholder="Enter your task">
-        <button onclick="addTask()">Add Task</button>
-        <ul id="taskList"></ul>
-    </div>
+<section class="hero" id="home">
 
-    <div class="card">
-        <h2>💡 Motivation</h2>
-        <p id="quote">
-            Believe in yourself. Every small step matters!
-        </p>
-        <br>
-        <button onclick="newQuote()">New Quote</button>
-    </div>
+    <h1>Welcome to <span>Nexus</span></h1>
+
+    <p>
+        Discover new possibilities, explore creative ideas
+        and build something extraordinary.
+        Your journey starts here.
+    </p>
+
+    <a href="#about" class="btn">Explore More</a>
 
 </section>
 
-<footer>
-    Made with ❤️ using HTML, CSS & JavaScript
+<section class="about" id="about">
+
+    <h2>About Nexus</h2>
+
+    <p>
+        Nexus is a place where innovation meets creativity.
+        We believe in building meaningful experiences
+        through technology and imagination.
+    </p>
+
+</section>
+
+<footer id="contact">
+    © 2026 Nexus. All Rights Reserved.
 </footer>
-
-<script>
-    function updateClock() {
-        const now = new Date();
-
-        document.getElementById("time")
-            .innerText = now.toLocaleTimeString();
-
-        document.getElementById("date")
-            .innerText = now.toDateString();
-    }
-
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    function toggleTheme() {
-        document.body.classList.toggle("light");
-    }
-
-    function addTask() {
-        const input = document.getElementById("taskInput");
-        const task = input.value.trim();
-
-        if (task === "") {
-            alert("Please enter a task!");
-            return;
-        }
-
-        const li = document.createElement("li");
-        li.innerText = "☐ " + task;
-
-        li.onclick = function() {
-            li.classList.toggle("done");
-        };
-
-        document.getElementById("taskList").appendChild(li);
-        input.value = "";
-    }
-
-    const quotes = [
-        "Dream big and work hard!",
-        "Never stop learning!",
-        "Small progress is still progress!",
-        "Your future depends on what you do today!",
-        "Consistency is the key to success!"
-    ];
-
-    function newQuote() {
-        const random = Math.floor(Math.random() * quotes.length);
-        document.getElementById("quote").innerText = quotes[random];
-    }
-</script>
 
 </body>
 </html>
