@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Creative Space</title>
+
+<title>Web Platform</title>
 
 <style>
 * {
@@ -15,159 +16,329 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #101426;
-    color: white;
-}
-
-/* Navigation */
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 25px 8%;
-}
-
-.logo {
-    font-size: 27px;
-    font-weight: bold;
-    color: #a78bfa;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 25px;
-}
-
-nav a:hover {
-    color: #a78bfa;
-}
-
-/* Main section */
-.hero {
-    min-height: 480px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+    background: #ffffff;
     padding: 30px;
-    background:
-    radial-gradient(circle at 20% 30%, #492c83, transparent 40%),
-    radial-gradient(circle at 80% 70%, #164e72, transparent 40%);
 }
 
-.hero h1 {
-    font-size: 55px;
-    margin-bottom: 20px;
+.hero {
+    width: 100%;
+    min-height: 600px;
+    background: #06234f;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    padding: 60px;
 }
 
-.hero h1 span {
-    color: #a78bfa;
+/* Left Content */
+
+.content {
+    width: 38%;
+    z-index: 5;
+    padding-left: 25px;
 }
 
-.hero p {
-    color: #cbd5e1;
-    max-width: 550px;
-    line-height: 1.8;
-    font-size: 17px;
-}
-
-.btn {
-    margin-top: 25px;
-    padding: 14px 30px;
-    background: #a78bfa;
-    color: #101426;
-    border: none;
-    border-radius: 30px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: white;
-    transform: scale(1.08);
-}
-
-/* Cards */
-.container {
-    padding: 60px 8%;
-}
-
-.container h2 {
-    text-align: center;
-    font-size: 32px;
+.small-line {
+    width: 170px;
+    height: 3px;
+    background: linear-gradient(90deg, #00b99c, #07518b);
     margin-bottom: 35px;
+    position: relative;
 }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+.small-line::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #00c6a5;
+    border-radius: 50%;
+    position: absolute;
+    right: 0;
+    top: -2px;
+}
+
+.content h1 {
+    font-size: 48px;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.content p {
+    font-size: 14px;
+    color: #00a995;
+    line-height: 1.7;
+    max-width: 330px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    align-items: center;
     gap: 25px;
 }
 
-.card {
-    background: #1d2540;
-    padding: 35px 25px;
-    border-radius: 15px;
-    border: 1px solid #343d5b;
-    transition: 0.3s;
+.start-btn {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(100deg, #00b99c, #075d91);
+    cursor: pointer;
+    font-weight: bold;
 }
 
-.card:hover {
-    transform: translateY(-10px);
-    border-color: #a78bfa;
-    box-shadow: 0 10px 30px #a78bfa22;
+.read-btn {
+    color: #00b99c;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
 }
 
-.card h3 {
-    color: #a78bfa;
-    margin-bottom: 15px;
+.start-btn:hover {
+    transform: scale(1.08);
 }
 
-.card p {
-    color: #cbd5e1;
-    line-height: 1.7;
+/* Decorative bottom line */
+
+.bottom-line {
+    width: 240px;
+    height: 3px;
+    background: linear-gradient(90deg, #00b99c, #07518b);
+    margin-top: 35px;
+    clip-path: polygon(0 40%, 58% 40%, 65% 0, 100% 0, 100% 100%, 64% 100%, 58% 60%, 0 60%);
 }
 
-/* Quote section */
-.quote {
-    text-align: center;
-    padding: 50px 20px;
-    background: #1d2540;
+/* Right artwork */
+
+.art {
+    position: absolute;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 53%;
+    height: 400px;
+    border: 2px solid #104475;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 3px;
+    overflow: hidden;
 }
 
-.quote h2 {
-    margin-bottom: 20px;
-    color: #a78bfa;
+/* Geometric shapes */
+
+.shape {
+    background: #084b84;
+    border: 1px solid #07528c;
+    position: relative;
 }
 
-.quote p {
-    font-size: 18px;
-    color: #dbeafe;
-    margin-bottom: 20px;
+.shape:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    background: repeating-linear-gradient(
+        90deg, #052b58, #052b58 10px, #07528c 12px
+    );
+}
+
+.shape:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+    background: #087e81;
+}
+
+.shape:nth-child(3) {
+    grid-column: 3;
+    grid-row: 1;
+    background: #07366d;
+}
+
+.shape:nth-child(4) {
+    grid-column: 4 / 6;
+    grid-row: 1;
+    background: linear-gradient(90deg, #07518b, #008c79);
+}
+
+.shape:nth-child(5) {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    background: #06457e;
+}
+
+.shape:nth-child(6) {
+    grid-column: 3 / 5;
+    grid-row: 2;
+    background: #07518a;
+}
+
+.shape:nth-child(7) {
+    grid-column: 5;
+    grid-row: 2 / 4;
+    background: #073366;
+}
+
+.shape:nth-child(8) {
+    grid-column: 3;
+    grid-row: 3;
+    background: #07518a;
+}
+
+.shape:nth-child(9) {
+    grid-column: 4;
+    grid-row: 3;
+    background: #062d5b;
+}
+
+.shape:nth-child(10) {
+    grid-column: 1 / 3;
+    grid-row: 4 / 6;
+    background: #07518a;
+}
+
+.shape:nth-child(11) {
+    grid-column: 3 / 5;
+    grid-row: 4;
+    background: #064078;
+}
+
+.shape:nth-child(12) {
+    grid-column: 5;
+    grid-row: 4 / 6;
+    background: #062c5a;
+}
+
+.shape:nth-child(13) {
+    grid-column: 3;
+    grid-row: 5;
+    background: #073568;
+}
+
+.shape:nth-child(14) {
+    grid-column: 4;
+    grid-row: 5;
+    background: #07518a;
+}
+
+/* Circles */
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00a991, #00d18b);
+    z-index: 3;
+}
+
+.circle-one {
+    width: 55px;
+    height: 55px;
+    top: 5%;
+    left: 14%;
+}
+
+.circle-two {
+    width: 100px;
+    height: 100px;
+    top: 20%;
+    left: 63%;
+    background: linear-gradient(135deg, #008b9d, #8de65c);
+}
+
+.circle-three {
+    width: 22px;
+    height: 22px;
+    bottom: 8%;
+    left: 48%;
+}
+
+.circle-four {
+    width: 80px;
+    height: 80px;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(135deg, #008b9d, #00b68d);
+}
+
+/* Horizontal lines */
+
+.art-line {
+    position: absolute;
+    height: 4px;
+    background: linear-gradient(90deg, #087e8c, #00ad92);
+    z-index: 2;
+}
+
+.line-one {
+    width: 38%;
+    top: 34%;
+    left: 16%;
+}
+
+.line-two {
+    width: 45%;
+    top: 67%;
+    left: 16%;
+}
+
+.line-three {
+    width: 35%;
+    top: 48%;
+    right: 0;
 }
 
 footer {
     text-align: center;
     padding: 25px;
-    color: #94a3b8;
-    border-top: 1px solid #343d5b;
+    color: #7d8795;
+    font-size: 13px;
 }
 
-@media(max-width: 600px) {
-    nav {
+/* Responsive design */
+
+@media(max-width: 850px) {
+    .hero {
         flex-direction: column;
-        gap: 20px;
+        align-items: flex-start;
+        padding: 45px 25px;
     }
 
-    nav a {
-        margin: 0 7px;
+    .content {
+        width: 100%;
+        padding-left: 0;
     }
 
-    .hero h1 {
-        font-size: 38px;
+    .content h1 {
+        font-size: 40px;
+    }
+
+    .art {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: 100%;
+        height: 300px;
+        margin-top: 50px;
+    }
+}
+
+@media(max-width: 500px) {
+    body {
+        padding: 10px;
+    }
+
+    .hero {
+        padding: 35px 20px;
+    }
+
+    .content h1 {
+        font-size: 35px;
+    }
+
+    .art {
+        height: 230px;
     }
 }
 </style>
@@ -175,95 +346,76 @@ footer {
 
 <body>
 
-<nav>
-    <div class="logo">CreativeSpace</div>
-    <div>
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-    </div>
-</nav>
+<section class="hero">
 
-<section class="hero" id="home">
-    <h1>Explore Your <span>Creativity</span></h1>
+    <div class="content">
 
-    <p>
-        Welcome to a world of ideas, innovation and inspiration.
-        Discover something new and turn your imagination into reality.
-    </p>
+        <div class="small-line"></div>
 
-    <button class="btn" onclick="explore()">
-        Explore Now
-    </button>
-</section>
+        <h1>
+            WEB<br>
+            platform
+        </h1>
 
-<section class="container" id="services">
-    <h2>What We Offer</h2>
+        <p>
+            Lorem ipsum dolor sit amet, consectetur
+            adipiscing elit, sed diam nonummy nibh
+            euismod tincidunt.
+        </p>
 
-    <div class="cards">
+        <div class="buttons">
 
-        <div class="card">
-            <h3>Web Development</h3>
-            <p>
-                Create beautiful, responsive and modern websites
-                using the latest technologies.
-            </p>
+            <button class="start-btn" onclick="getStarted()">
+                Get started
+            </button>
+
+            <a href="#about" class="read-btn">
+                Read more
+            </a>
+
         </div>
 
-        <div class="card">
-            <h3>Creative Design</h3>
-            <p>
-                Transform your ideas into attractive and
-                memorable digital experiences.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Technology</h3>
-            <p>
-                Explore modern technologies and discover
-                innovative solutions.
-            </p>
-        </div>
+        <div class="bottom-line"></div>
 
     </div>
+
+    <div class="art">
+
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+
+        <div class="circle circle-one"></div>
+        <div class="circle circle-two"></div>
+        <div class="circle circle-three"></div>
+        <div class="circle circle-four"></div>
+
+        <div class="art-line line-one"></div>
+        <div class="art-line line-two"></div>
+        <div class="art-line line-three"></div>
+
+    </div>
+
 </section>
 
-<section class="quote" id="about">
-    <h2>Daily Inspiration</h2>
-
-    <p id="message">
-        Great things never come from comfort zones.
-    </p>
-
-    <button class="btn" onclick="changeQuote()">
-        New Inspiration
-    </button>
-</section>
-
-<footer>
-    Copyright © 2026 CreativeSpace. All Rights Reserved.
+<footer id="about">
+    Welcome to our Web Platform
 </footer>
 
 <script>
-function explore() {
-    document.getElementById("services")
-        .scrollIntoView({ behavior: "smooth" });
-}
-
-const quotes = [
-    "Great things never come from comfort zones.",
-    "Believe in your ideas and make them happen.",
-    "Every expert was once a beginner.",
-    "Dream big, start small, act now.",
-    "Success starts with a single step."
-];
-
-function changeQuote() {
-    let random = Math.floor(Math.random() * quotes.length);
-
-    document.getElementById("message").innerText =
-        quotes[random];
+function getStarted() {
+    alert("Welcome to Web Platform!");
 }
 </script>
 
